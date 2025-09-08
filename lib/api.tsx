@@ -32,7 +32,7 @@ export const getTasks = () => request("/api/v1/tasks");
 export const getTask = (id: string) => request(`/api/v1/tasks/${id}`);
 export const createTask = (data: { title: string; description: string }) =>
   request("/api/v1/tasks", { method: "POST", body: JSON.stringify(data) });
-export const updateTask = (id: string, data: any) =>
+export const updateTask = (id: string, data: unknown) =>
   request(`/api/v1/tasks/${id}`, { method: "PUT", body: JSON.stringify(data) });
 export const deleteTask = (id: string) =>
   request(`/api/v1/tasks/${id}`, { method: "DELETE" });

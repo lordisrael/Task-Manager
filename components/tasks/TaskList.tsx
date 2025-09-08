@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { getTasks, deleteTask } from "@/lib/api";
 
 export default function TaskList() {
-  const [tasks, setTasks] = useState<any[]>([]);
+  type Task = { _id: string; title: string; description: string };
+  const [tasks, setTasks] = useState<Task[]>([]);
 
   useEffect(() => {
     getTasks().then(setTasks).catch(console.error);
@@ -11,7 +12,7 @@ export default function TaskList() {
 
   async function handleDelete(id: string) {
     await deleteTask(id);
-    setTasks(tasks.filter((t) => t._id !== id));
+  setTasks(tasks.filter((t) => t._id !== id));
   }
 
   return (

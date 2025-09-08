@@ -18,9 +18,13 @@ export default function SignupForm() {
       setSuccess("Account created! You can now log in.");
       setError("");
       router.push("/dashboard");
-    } catch (err: any) {
-      setError(err.message);
-    }
+  } catch (err: unknown) {
+  if (err instanceof Error) {
+    setError(err.message);
+  } else {
+    setError("An unknown error occurred");
+  }
+}
   }
 
   return (
