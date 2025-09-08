@@ -13,8 +13,8 @@ export default function Home() {
           <span className="text-5xl font-extrabold text-white drop-shadow-lg tracking-wide">All the world</span>
         </div>
         <div className="flex gap-6">
-          <a href="/auth/login" className="px-8 py-3 rounded-lg bg-blue-200 text-blue-800 font-semibold shadow hover:bg-blue-300 transition">Login</a>
-          <a href="/auth/signup" className="px-8 py-3 rounded-lg bg-blue-200 text-blue-800 font-semibold shadow hover:bg-blue-300 transition">Signup</a>
+          <a href="/login" className="px-8 py-3 rounded-lg bg-blue-200 text-blue-800 font-semibold shadow hover:bg-blue-300 transition">Login</a>
+          <a href="/signup" className="px-8 py-3 rounded-lg bg-blue-200 text-blue-800 font-semibold shadow hover:bg-blue-300 transition">Signup</a>
         </div>
       </div>
       <footer className="absolute bottom-0 w-full z-20">

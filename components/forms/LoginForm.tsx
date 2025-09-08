@@ -36,7 +36,7 @@ export default function LoginForm() {
         onChange={(e) => setPassword(e.target.value)}
       />
       {error && <p className="text-red-500">{error}</p>}
-      <button type="submit" className="bg-blue-500 text-white px-4 py-2">
+      <button type="submit" className="bg-green-500 text-white px-4 py-2">
         Login
       </button>
     </form>
