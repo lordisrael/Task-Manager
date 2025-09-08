@@ -17,7 +17,7 @@ export default function SignupForm() {
       await signup({ name, email, password });
       setSuccess("Account created! You can now log in.");
       setError("");
-      router.push("/dashboard/task");
+      router.push("/dashboard");
     } catch (err: any) {
       setError(err.message);
     }

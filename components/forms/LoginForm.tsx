@@ -13,9 +13,19 @@ export default function LoginForm() {
     try {
       const res = await login({ email, password });
       setToken(res.token);
-      window.location.href = "/dashboard/tasks";
+      window.location.href = "/dashboard";
     } catch (err: any) {
-      setError(err.message);
+      // Try to parse error response and show 'message' if available
+      let errorMsg = "Login failed";
+      if (err?.message) {
+        try {
+          const parsed = JSON.parse(err.message);
+          errorMsg = parsed.message || errorMsg;
+        } catch {
+          errorMsg = err.message;
+        }
+      }
+      setError(errorMsg);
     }
   }
 
