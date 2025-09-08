@@ -14,10 +14,10 @@ export default function LoginForm() {
       const res = await login({ email, password });
       setToken(res.token);
       window.location.href = "/dashboard";
-    } catch (err: any) {
-      // Try to parse error response and show 'message' if available
+    } catch (err: unknown) {
       let errorMsg = "Login failed";
-      if (err?.message) {
+
+      if (err instanceof Error) {
         try {
           const parsed = JSON.parse(err.message);
           errorMsg = parsed.message || errorMsg;
@@ -25,8 +25,10 @@ export default function LoginForm() {
           errorMsg = err.message;
         }
       }
+
       setError(errorMsg);
     }
+
   }
 
   return (
